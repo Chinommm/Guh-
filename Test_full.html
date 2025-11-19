@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elevare – Group 3</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+
+    <style>
+         /* Make rope stick to the top edge of the whiteboard */
+.whiteboard-container {
+    position: relative;
+    width: 90%;
+    margin: 0 auto;
+}
+
+/* Pull rope now attached to whiteboard */
+.pull-tab {
+    position: absolute;
+    top: -110px; /* makes rope appear above the board */
+    left: 10%;
+    transform: translateX(-50%);
+    z-index: 50;
+}
+        body {
+            margin: 0;
+            font-family: 'Nunito', sans-serif;
+            background-color: #d5efff;
+        }
+
+        /* NAVIGATION BAR */
+        .navbar {
+            background-color: #3e302a;
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 50;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 800;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: white;
+            font-size: 22px;
+            padding: 5px 15px;
+            cursor: pointer;
+        }
+
+        .nav-links li a:hover {
+            background-color: #564a45;
+            border-radius: 6px;
+        }
+
+        /* PULL TAB */
+        .pull-tab {
+            width: 180px;
+            background: #ffffff;
+            padding: 15px;
+            margin: 0 auto;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 9;
+        }
+
+        /* OPTIONAL IMAGE on the pull tab */
+        .pull-img {
+            width: 120px;
+            margin: 0 auto -5px;
+        }
+
+        /* Hinge effect (small line on top) */
+        .hinge {
+            width: 40px;
+            height: 6px;
+            background-color: #666;
+            border-radius: 3px;
+            margin: 0 auto 5px;
+        }
+
+        /* WHITEBOARD PANEL */
+        .whiteboard {
+            width: 90%;
+            height: 0;
+            overflow: hidden;
+            background: #ffffff;
+            border: 4px solid #7db4d8;
+            border-radius: 15px;
+            margin: 0 auto;
+            transition: height 0.5s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        /* WHITEBOARD INSIDE CONTENT */
+        .whiteboard-content {
+            padding: 40px;
+        }
+
+        /* INTERNAL TABS (HOME | OUTLINE | PROMOTION | ABOUT US) */
+        .inner-tabs {
+            display: flex;
+            gap: 30px;
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 30px;
+        }
+
+        .inner-tabs div {
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+
+        .inner-tabs .active {
+            background-color: #d5efff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+        <div class="logo">ELEVARE</div>
+        <ul class="nav-links">
+            <li><a></a></li>
+            <li><a></li>
+            <li><a></a></li>
+            <li><a></a></li>
+        </ul>
+    </nav>
+
+    <!-- PULL TAB (with image support) -->
+    <div class="pull-tab" id="pullTab">
+        <img src="https://img.freepik.com/premium-vector/isolated-hanging-ropes-with-tassel-realistic-knotted-nautical-thread-nautical-marine-vertical-fiber-hemp-string-with-brush-frayed-knot-textile-tassel-hang-rope_93083-1204.jpg" class="pull-img"> <!-- CHANGE THIS TO YOUR IMAGE -->
+        <div class="hinge"></div>
+        <p>Pull Down</p>
+    </div>
+
+    <!-- WHITEBOARD PANEL -->
+    <div class="whiteboard" id="whiteboard">
+        <div class="whiteboard-content">
+
+            <!-- Internal tabs -->
+            <div class="inner-tabs">
+                <div class="inner-btn active" data-page="home">HOME</div>
+                <div class="inner-btn" data-page="outline">OUTLINE</div>
+                <div class="inner-btn" data-page="promo">PROMOTION</div>
+                <div class="inner-btn" data-page="about">ABOUT US</div>
+            </div>
+
+            <!-- Dynamic Content -->
+            <div id="tabContent" style="font-size:20px;">
+                Welcome to Elevare!  
+                Miles go boom
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let open = false;
+
+        // Pull Tab Function
+        const pullTab = document.getElementById("pullTab");
+        const whiteboard = document.getElementById("whiteboard");
+
+        pullTab.addEventListener("click", () => {
+            open = !open;
+            whiteboard.style.height = open ? "500px" : "0px";
+        });
+
+        // Internal tab switching
+        const buttons = document.querySelectorAll(".inner-btn");
+        const tabContent = document.getElementById("tabContent");
+
+        buttons.forEach(btn => {
+            btn.addEventListener("click", () => {
+
+                buttons.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+
+                const page = btn.getAttribute("data-page");
+
+                if (page === "home") {
+                    tabContent.innerHTML = "Welcome to Elevare! Miles go boom";
+                }
+                if (page === "outline") {
+                    tabContent.innerHTML = "Mae Tsundere";
+                }
+                if (page === "promo") {
+                    tabContent.innerHTML = "France";
+                }
+                if (page === "about") {
+                    tabContent.innerHTML = "Queso";
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
